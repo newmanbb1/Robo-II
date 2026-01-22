@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Bloques - Monitor de Fatiga</title>
+    <style>
+        /* === CONFIGURACIÓN GENERAL === */
+        :root {
+            --primary-color: #007bff; /* Azul ingeniería */
+            --secondary-color: #6c757d;
+            --accent-color: #28a745; /* Verde éxito */
+            --bg-color: #f8f9fa;
+            --box-bg: #ffffff;
+            --text-color: #333;
+            --arrow-color: #555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* === CONTENEDOR DEL DIAGRAMA === */
+        .diagram-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            flex-wrap: wrap; /* Permite que baje si no hay espacio */
+        }
+
+        /* === LOS BLOQUES (CAJAS) === */
+        .block {
+            background-color: var(--box-bg);
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid var(--primary-color); /* Borde de color a la izq */
+            border-radius: 8px;
+            padding: 15px 20px;
+            width: 160px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100px;
+        }
+
+        .block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-left-color: var(--accent-color);
+        }
+
+        /* Títulos y Subtítulos dentro de los bloques */
+        .block h3 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        .block p {
+            margin: 8px 0 0 0;
+            font-size: 12px;
+            color: var(--secondary-color);
+            font-weight: 500;
+            background: #f1f3f5;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* === LAS FLECHAS CON CSS PURO === */
+        .arrow {
+            position: relative;
+            width: 40px;
+            height: 2px;
+            background-color: var(--arrow-color);
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid var(--arrow-color);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
+        /* === ESTILO ESPECÍFICO PARA CADA BLOQUE (Iconos opcionales con emoji) === */
+        .camara { border-left-color: #e74c3c; } /* Rojo */
+        .pi { border-left-color: #d35400; } /* Naranja */
+        .server { border-left-color: #f1c40f; } /* Amarillo */
+        .wifi { border-left-color: #3498db; } /* Azul */
+        .mobile { border-left-color: #2ecc71; } /* Verde */
+
+        /* === RESPONSIVE (PARA MÓVILES O COLUMNAS ANGOSTAS) === */
+        @media (max-width: 900px) {
+            .diagram-container {
+                flex-direction: column;
+                width: 90%;
+            }
+
+            .arrow {
+                width: 2px;
+                height: 40px; /* Flecha vertical */
+            }
+
+            .arrow::after {
+                right: -4px;
+                top: auto;
+                bottom: 0;
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-top: 10px solid var(--arrow-color);
+                border-bottom: none;
+            }
+            
+            .block {
+                width: 80%; /* Más anchos en móvil */
+                height: auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="diagram-container">
+        <div class="block camara">
+            <h3>📷 Cámara</h3>
+            <p>Captura de Video Raw</p>
+        </div>
+
+        <div class="arrow"></div>
+
+        <div class="block pi">
+            <h3>Raspberry Pi</h3>
+            <p>Python + MediaPipe</p>
+        </div>
+
+        <div class="arrow"></div>
+
+        <div class="block server">
+            <h3>Backend</h3>
+            <p>Servidor Flask API</p>
+        </div>
+
+        <div class="arrow"></div>
+
+        <div class="block wifi">
+            <h3>Red WiFi</h3>
+            <p>Protocolo TCP/IP</p>
+        </div>
+
+        <div class="arrow"></div>
+
+        <div class="block mobile">
+            <h3>📱 Dashboard</h3>
+            <p>React JS (Frontend)</p>
+        </div>
+    </div>
+
+</body>
+</html>
